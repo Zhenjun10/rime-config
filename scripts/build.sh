@@ -23,7 +23,10 @@ mkdir -p "$output/build"
 cp -R "$upstream"/{cn_dicts,en_dicts,lua,opencc} "$output/"
 cp "$upstream"/{LICENSE,custom_phrase.txt} "$output/"
 for file in "$upstream"/*.yaml; do
-    [[ "$file" == "$upstream/recipe.yaml" ]] && continue
+    case "${file##*/}" in
+        recipe.yaml|double_pinyin_*.yaml|t9.schema.yaml|squirrel.yaml|symbols_caps_v.yaml)
+            continue ;;
+    esac
     cp "$file" "$output/"
 done
 
