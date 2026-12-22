@@ -24,7 +24,7 @@ cp -R "$upstream"/{cn_dicts,en_dicts,lua,opencc} "$output/"
 cp "$upstream"/{LICENSE,custom_phrase.txt} "$output/"
 for file in "$upstream"/*.yaml; do
     case "${file##*/}" in
-        recipe.yaml|double_pinyin_*.yaml|t9.schema.yaml|squirrel.yaml|symbols_caps_v.yaml)
+        recipe.yaml|double_pinyin*.yaml|t9.schema.yaml|squirrel.yaml|symbols_caps_v.yaml)
             continue ;;
     esac
     cp "$file" "$output/"
