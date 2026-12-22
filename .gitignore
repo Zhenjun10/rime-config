@@ -1,0 +1,15 @@
+/dist/
+
+# Rime 本地运行数据
+*.userdb/
+*.userdb.*
+installation.yaml
+user.yaml
+sync/
+
+# 编辑器和系统文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
