@@ -1,0 +1,9 @@
+# Rime dictionary
+---
+name: personal
+version: "1.0"
+sort: by_weight
+...
+词库快照	ci ku kuai zhao	100
+用户词库同步	yong hu ci ku tong bu	100
+候选词置顶	hou xuan ci zhi ding	100

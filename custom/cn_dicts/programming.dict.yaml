@@ -1,0 +1,12 @@
+# Rime dictionary
+---
+name: programming
+version: "1.0"
+sort: by_weight
+...
+无锁环形缓冲区	wu suo huan xing huan chong qu	100
+编译期断言	bian yi qi duan yan	100
+编译期常量	bian yi qi chang liang	100
+链接时优化	lian jie shi you hua	100
+静态断言	jing tai duan yan	100
+栈溢出检测	zhan yi chu jian ce	100

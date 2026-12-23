@@ -1,0 +1,12 @@
+# Rime dictionary
+---
+name: embedded
+version: "1.0"
+sort: by_weight
+...
+嵌套向量中断控制器	qian tao xiang liang zhong duan kong zhi qi	100
+高级微控制器总线架构	gao ji wei kong zhi qi zong xian jia gou	100
+串口空闲中断	chuan kou kong xian zhong duan	100
+寄存器位域	ji cun qi wei yu	100
+固件烧录	gu jian shao lu	100
+硬件抽象层	ying jian chou xiang ceng	100
