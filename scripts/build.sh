@@ -36,6 +36,12 @@ if [[ -d custom ]]; then
         while IFS= read -r -d '' file; do
             [[ -f "$file" ]] || continue
             target="$output/${file#custom/}"
+            # 保留上游表头和短语，个人文件只写制表符分隔的词条。
+            if [[ "$file" == custom/custom_phrase.txt ]]; then
+                [[ -z "$(tail -c 1 "$target")" ]] || printf '\n' >> "$target"
+                cat "$file" >> "$target"
+                continue
+            fi
             mkdir -p "$(dirname "$target")"
             cp "$file" "$target"
         done
