@@ -1,74 +1,39 @@
 # Rime 个人配置
 
-用 Git 子模块固定[雾凇拼音](https://github.com/iDvel/rime-ice)版本，用 Bash 将个人配置打包到同一个 ZIP。以下命令在 MSYS2 Bash 的仓库根目录执行。
+基于[雾凇拼音](https://github.com/iDvel/rime-ice)的 Windows 小狼毫全拼配置，支持中英混输、简繁切换和部件反查。候选词横向排列，每页 5 个，使用 Microsoft 配色和霞鹜文楷 GB 融合字体。
 
-## 首次构建
+## 安装与更新
 
-```bash
-pacman -S --needed git zip unzip
-git submodule update --init --recursive
-mkdir -p custom
-bash scripts/build.sh
-```
+1. 安装[小狼毫](https://rime.im/download/)，准备好配置包 `rime-config.zip`。
+2. 从小狼毫菜单打开用户文件夹，备份整个目录。默认路径为 `%APPDATA%\Rime`。
+3. 将压缩包内的文件和文件夹直接解压到用户文件夹，确保 `default.yaml` 位于该目录顶层。若已有个人短语，请保留原来的 `custom_phrase.txt`。更新时无需清空用户文件夹。
+4. 在小狼毫菜单中选择「重新部署」，等待完成。
 
-构建脚本每次都会重建 `dist/Rime/` 和 `dist/rime-config.zip`。不要直接在产物中修改配置。ZIP 根目录就是 Rime 用户目录的内容，包含上游 LICENSE。
+## 日常输入
 
-## 添加个人配置
+默认进入英文模式。轻按左 `Shift` 切换到中文，输入全拼，用空格确认当前候选词，或按数字键选词。
 
-将个人文件放入 `custom/`，保持与 Rime 用户目录相同的相对路径。Git 不跟踪空目录，缺少该目录时仍可构建上游配置。
+输入拼音后、确认候选词前，可以使用以下快捷键。
 
-| 文件 | 用途 |
+| 快捷键 | 操作 |
 | --- | --- |
-| `custom/default.custom.yaml` | 输入方案、候选数和快捷键 |
-| `custom/rime_ice.custom.yaml` | 雾凇拼音方案补丁 |
-| `custom/weasel.custom.yaml` | 小狼毫外观 |
-| `custom/lua/` | 自定义插件，需在方案中引用 |
-| `custom/custom_phrase.txt` | 替换上游短语文件 |
+| `Ctrl + I` | 切换简体和繁体，立即刷新候选词 |
+| `Ctrl + H` / `Ctrl + L` | 选中上一个 / 下一个候选词 |
+| `Ctrl + J` / `Ctrl + K` | 翻到下一页 / 上一页 |
+| `Ctrl + O` | 退格 |
+| `Ctrl + U` | 取消本次输入 |
 
-脚本先复制上游资源，再按路径覆盖同名文件。Rime 在重新部署时应用 `*.custom.yaml` 补丁。本地构建会包含未提交且未被 Git 忽略的文件，Actions 只能读取已提交的内容。提交和分享前请检查个人短语与隐私数据。
+例如，输入 `zhongguo` 后按 `Ctrl + I`，候选词会从「中国」变为「中國」。再按一次即可切回，无需重新输入拼音。
 
-```bash
-bash scripts/build.sh
-git add -- custom/
-git diff --cached --stat
-git commit -m "feat: 更新个人输入法配置"
-```
+按住 `Ctrl` 再按反引号键（`` ` ``）可打开方案选单，调整简繁、全半角等选项。
 
-## 安装到小狼毫
+## 个性化设置
 
-先备份用户目录，默认位置为 `%APPDATA%\Rime`。将 `dist/Rime/` 内的文件复制到用户目录，留意同名文件，尤其是 `custom_phrase.txt`。保留原有用户词典和同步数据，然后从小狼毫托盘菜单执行「重新部署」。
+在小狼毫用户文件夹中编辑相应文件，保存后执行「重新部署」。
 
-构建会检查必要文件和 ZIP 完整性。配置能否加载、词典能否编译需要在重新部署后确认。
-
-## 更新雾凇拼音
-
-```bash
-git submodule update --remote upstream/rime-ice
-git diff --submodule=log
-bash scripts/build.sh
-```
-
-如果上游调整了 `recipe.yaml` 中的安装目录，检查 `scripts/build.sh` 的复制列表。部署测试通过后再记录新版本。
-
-```bash
-git add -- upstream/rime-ice
-git commit -m "feat: 更新雾凇拼音版本"
-```
-
-在其他电脑同步主仓库后，执行 `git submodule update --init --recursive` 检出对应版本。
-
-## GitHub Actions
-
-首次推送前，将自己的空 GitHub 仓库添加为远程仓库。请替换下面的用户名和仓库名。
-
-```bash
-git remote add origin https://github.com/YOUR_USERNAME/rime-config.git
-git push -u origin main
-```
-
-推送到 `main`、向 `main` 发起拉取请求或手动触发工作流时，Actions 会构建并保留产物 30 天。推送以 `v` 开头的标签时，工作流还会将同一个 ZIP 发布到 GitHub Releases。
-
-```bash
-git tag -a v1.0.0 -m "发布首个配置版本"
-git push origin v1.0.0
-```
+| 文件 | 可调整的内容 |
+| --- | --- |
+| `default.custom.yaml` | 快捷键和方案选单 |
+| `rime_ice.custom.yaml` | 默认中英文模式 |
+| `weasel.custom.yaml` | 字体、字号、配色和候选窗口布局 |
+| `custom_phrase.txt` | 自定义短语和输入编码 |
