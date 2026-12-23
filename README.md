@@ -39,3 +39,25 @@
 | `rime_ice.custom.yaml` | 默认中英文模式 |
 | `weasel.custom.yaml` | 字体、字号、配色和候选窗口布局 |
 | `custom_phrase.txt` | 自定义短语和输入编码 |
+
+## 多设备同步用户词库
+
+[Syncthing](https://syncthing.net/) 负责在设备间传输词库快照。每次在小狼毫菜单中点击「同步用户资料」，Rime 会先将各设备的 `rime_ice.userdb.txt` 合并到本机用户词库，再将合并后的快照写回本机专属的子目录。
+
+### 首次设置
+
+1. 在两台电脑上分别备份 Rime 用户文件夹，保留各自 `installation.yaml` 中不同的 `installation_id`。两端都用雾凇全拼输入一次，再分别点击「同步用户资料」。
+2. 在两端打开 Rime 用户文件夹下的 `sync` 目录（如已设置 `sync_dir`，则打开指定目录）。确认其中有 `<installation_id>\rime_ice.userdb.txt`。
+3. 在两端的同步目录根部各建一个 `.stignore` 文件，写入以下两行，只传输用户词库快照。此文件不会随 Syncthing 同步。
+
+   ```text
+   !*.userdb.txt
+   *
+   ```
+
+4. 在 Syncthing 中配对两台电脑。在电脑 A 上添加上述同步目录，选择「发送与接收」并共享给电脑 B。B 接受时选择自己的同步目录。**不要共享整个 Rime 用户文件夹或 `rime_ice.userdb` 数据库目录。**
+5. 等待 Syncthing 显示「最新」，确认两端都能看到两个设备的快照，再分别点击「同步用户资料」完成合并。
+
+### 日常同步
+
+换电脑前，在 A 上点击「同步用户资料」。等 Syncthing 传输完成后，在 B 上也点击一次，即可合并 A 的学习记录。换回 A 时反向操作。
