@@ -1,5 +1,6 @@
 patch:
   "key_binder/bindings/+":
+    - {accept: "Control+Alt+f", toggle: traditionalization, when: always}  # 简繁切换
     - {accept: "Control+o", send: BackSpace, when: composing}
     - {accept: "Control+j", send: Page_Down, when: composing}
     - {accept: "Control+k", send: Page_Up, when: composing}
